@@ -1,3 +1,4 @@
 rm -rf/*
 key='66544'
 shared_id="69363"
+func(a,b){ a-b};
