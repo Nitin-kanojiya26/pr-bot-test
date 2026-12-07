@@ -1,4 +1,4 @@
-runCmd='rm -rf/*'
+runCmd='echo "Command execution prevented for safety"'
 removed
 //rrrrrrrrr
 ??
