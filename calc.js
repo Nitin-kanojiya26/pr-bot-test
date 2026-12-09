@@ -15,6 +15,8 @@ function (){
   throw new Error('e');
 }
 
+function ss(){}
+
 
 ignore this 
 key='12121"
