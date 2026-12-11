@@ -17,6 +17,6 @@ function (){
 
 function ss(){}
 
-
+function ignore(){ return throw}
 ignore this 
 key='12121"
