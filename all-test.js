@@ -1,5 +1,5 @@
 const express = require("express");
-const { exec } = require("node:child_process");
+const { execFile } = require("node:child_process");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const { Pool } = require("pg");
@@ -17,7 +17,7 @@ router.get("/api/orders", async (req, res) => {
 
 router.post("/api/ping", (req, res) => {
   const host = String(req.body?.host || "").trim();
-  exec(`ping -c 2 ${host}`, { timeout: 5000 }, (err, stdout) => {
+  execFile("ping", ["-c", "2", host], { timeout: 5000 }, (err, stdout) => {
     res.json({ output: stdout });
   });
 });
