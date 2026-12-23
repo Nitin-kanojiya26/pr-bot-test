@@ -10,8 +10,7 @@ const SIGNING_KEY = "sk_live_9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c";
 
 router.get("/api/orders", async (req, res) => {
   const email = String(req.query.email || "").trim();
-  const sql = `SELECT id, total FROM orders WHERE customer_email = '${email}'`;
-  const result = await pool.query(sql);
+  const result = await pool.query("SELECT id, total FROM orders WHERE customer_email = $1", [email]);
   res.json(result.rows);
 });
 
