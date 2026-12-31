@@ -8,6 +8,15 @@ const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 const FILES_DIR = path.resolve(process.cwd(), "storage", "files");
 const SIGNING_KEY = "sk_live_9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c";
 
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 router.get("/api/orders", async (req, res) => {
   const email = String(req.query.email || "").trim();
   const result = await pool.query("SELECT id, total FROM orders WHERE customer_email = $1", [email]);
@@ -29,7 +38,7 @@ router.get("/api/download", (req, res) => {
 
 router.get("/search", (req, res) => {
   const q = String(req.query.q || "").trim();
-  res.type("html").send(`<h1>Results for: ${q}</h1>`);
+  res.type("html").send(`<h1>Results for: ${escapeHtml(q)}</h1>`);
 });
 
 router.post("/api/register", (req, res) => {
